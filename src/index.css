@@ -37,7 +37,9 @@ label {
   font-size: 0.9rem;
 }
 
-input {
+input,
+textarea,
+select {
   padding: 0.5rem;
   border: 1px solid #d1d5db;
   border-radius: 0.25rem;
@@ -54,9 +56,66 @@ button {
   cursor: pointer;
 }
 
+button.secondary {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+button.danger {
+  background: #b91c1c;
+}
+
 button:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.use-case-form {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+.use-case-form h2 {
+  margin: 0;
+}
+
+.actions,
+.row-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.title-bar h1 {
+  margin: 1rem 0;
+}
+
+.use-cases {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.use-cases th,
+.use-cases td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: top;
+}
+
+.use-cases .badge {
+  margin-left: 0;
+}
+
+.comment {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #6b7280;
 }
 
 .error {
