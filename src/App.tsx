@@ -24,6 +24,9 @@ export default function App() {
           </Route>
           <Route path="*" element={<Navigate to="/my-use-cases" replace />} />
         </Routes>
+        <footer className="app-footer">
+          <a href="https://github.com/vasesapundziev-sketch/ai-use-case-tracker">Проектот на GitHub</a>
+        </footer>
       </AuthProvider>
     </BrowserRouter>
   )

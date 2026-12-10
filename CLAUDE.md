@@ -151,4 +151,4 @@ Netlify го извршува `npm run build` и го сервира `dist/`. SP
 /* /index.html 200
 ```
 
-Во Netlify environment settings се поставуваат само `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY`. Никогаш `service_role`.
+Во Netlify се поставуваат `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY`. За предавање, `VITE_DEMO_MANAGER_PASSWORD` е јавната лозинка само на посебната сметка `demo-manager@example.com` и се прикажува на страницата за најава. Таа се внесува во Netlify откако ќе се примени миграцијата за ограничено читање на `profiles`. Клучот `service_role` се чува надвор од frontend, GitHub и Netlify.
