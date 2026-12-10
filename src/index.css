@@ -26,6 +26,47 @@ body {
   max-width: 48rem;
 }
 
+.card.extra-wide {
+  max-width: 72rem;
+}
+
+.bar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.nav a.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.review-cell {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 14rem;
+}
+
+.review-cell p {
+  margin: 0;
+}
+
 form {
   display: grid;
   gap: 1rem;
