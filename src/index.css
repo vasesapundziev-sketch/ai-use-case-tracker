@@ -67,6 +67,50 @@ body {
   margin: 0;
 }
 
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.metric-grid.two-col {
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.metric-card {
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+.metric-card .value {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.metric-card .label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.metric-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+ul.metric-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.metric-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
 form {
   display: grid;
   gap: 1rem;

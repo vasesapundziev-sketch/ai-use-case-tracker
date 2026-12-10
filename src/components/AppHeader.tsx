@@ -16,6 +16,7 @@ export function AppHeader() {
         </div>
         <nav className="nav">
           <NavLink to="/my-use-cases">Мои use-cases</NavLink>
+          {profile?.role === 'manager' && <NavLink to="/manager/dashboard">Dashboard</NavLink>}
           {profile?.role === 'manager' && <NavLink to="/manager/review">Преглед (менаџер)</NavLink>}
         </nav>
       </div>
