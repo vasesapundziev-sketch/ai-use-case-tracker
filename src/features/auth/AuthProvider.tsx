@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false
     supabase
       .from('profiles')
-      .select('id, full_name, email, role, department_id')
+      .select('id, full_name, role, department_id')
       .eq('id', userId)
       .single()
       .then(({ data, error }) => {

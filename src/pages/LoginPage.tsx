@@ -3,6 +3,10 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../features/auth/useAuth'
 
+const demoManagerEmail = 'demo-manager@example.com'
+// This value is intentionally displayed for the dedicated course demo account.
+const demoManagerPassword = import.meta.env.VITE_DEMO_MANAGER_PASSWORD
+
 export default function LoginPage() {
   const { session, loading } = useAuth()
   const navigate = useNavigate()
@@ -32,6 +36,13 @@ export default function LoginPage() {
   return (
     <main className="card">
       <h1>Најава</h1>
+      {demoManagerPassword && (
+        <section className="demo-account" aria-labelledby="demo-account-heading">
+          <h2 id="demo-account-heading">Демо менаџер</h2>
+          <p>Е-пошта <code>{demoManagerEmail}</code></p>
+          <p>Лозинка <code>{demoManagerPassword}</code></p>
+        </section>
+      )}
       <form onSubmit={onSubmit}>
         <label>
           Е-пошта
