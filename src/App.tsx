@@ -1,7 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './features/auth/AuthProvider'
+import { ManagerRoute } from './features/auth/ManagerRoute'
 import { ProtectedRoute } from './features/auth/ProtectedRoute'
 import LoginPage from './pages/LoginPage'
+import ManagerReviewPage from './pages/ManagerReviewPage'
 import MyUseCasesPage from './pages/MyUseCasesPage'
 import RegisterPage from './pages/RegisterPage'
 
@@ -14,6 +16,9 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route element={<ProtectedRoute />}>
             <Route path="/my-use-cases" element={<MyUseCasesPage />} />
+            <Route element={<ManagerRoute />}>
+              <Route path="/manager/review" element={<ManagerReviewPage />} />
+            </Route>
           </Route>
           <Route path="*" element={<Navigate to="/my-use-cases" replace />} />
         </Routes>

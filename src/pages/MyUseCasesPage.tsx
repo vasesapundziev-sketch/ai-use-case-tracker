@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useAuth } from '../features/auth/useAuth'
+import { AppHeader } from '../components/AppHeader'
 import { UseCaseForm } from '../features/use-cases/UseCaseForm'
+import { useAuth } from '../features/auth/useAuth'
 import {
   createUseCase,
   deleteUseCase,
@@ -10,14 +11,11 @@ import {
 } from '../features/use-cases/useCasesApi'
 import type { Department, UseCase, UseCaseInput } from '../types/useCase'
 
-const roleLabels = { employee: 'Вработен', manager: 'Менаџер' } as const
-
 type Editing = { mode: 'new' } | { mode: 'edit'; useCase: UseCase } | null
 
 export default function MyUseCasesPage() {
-  const { session, profile, signOut } = useAuth()
+  const { session, profile } = useAuth()
   const userId = session?.user.id
-  const name = profile?.full_name ?? (session?.user.user_metadata?.full_name as string | undefined) ?? session?.user.email
 
   const [useCases, setUseCases] = useState<UseCase[]>([])
   const [departments, setDepartments] = useState<Department[]>([])
@@ -69,15 +67,7 @@ export default function MyUseCasesPage() {
 
   return (
     <main className="card wide">
-      <header className="bar">
-        <div>
-          <strong>{name}</strong>
-          <span className="badge">{profile ? roleLabels[profile.role] : '—'}</span>
-        </div>
-        <button type="button" onClick={signOut}>
-          Одјави се
-        </button>
-      </header>
+      <AppHeader />
 
       <div className="bar title-bar">
         <h1>Мои AI use-cases</h1>

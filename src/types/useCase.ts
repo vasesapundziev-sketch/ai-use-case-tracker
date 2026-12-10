@@ -8,6 +8,13 @@ export interface Department {
   name: string
 }
 
+export const STATUSES: UseCaseStatus[] = ['Idea', 'Testing', 'In use', 'Rejected']
+
+export interface ReviewUseCase extends UseCase {
+  author: { full_name: string } | null
+  department: { name: string } | null
+}
+
 export interface UseCase {
   id: string
   user_id: string
